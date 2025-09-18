@@ -1,0 +1,22 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  backend:
+    build: .
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - PORT=${PORT}
+      - CORS_ORIGIN=${CORS_ORIGIN}
+      - REDIS_URL=${REDIS_URL}
+      - QDRANT_URL=${QDRANT_URL}
+      - QDRANT_API_KEY=${QDRANT_API_KEY}
+      - QDRANT_COLLECTION=${QDRANT_COLLECTION}
+      - JINA_API_KEY=${JINA_API_KEY}
+      - GOOGLE_GEMINI_API_KEY=${GOOGLE_GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL}
+      - SESSION_TTL_SECONDS=${SESSION_TTL_SECONDS}
+      - MAX_HISTORY_MESSAGES=${MAX_HISTORY_MESSAGES}
+    depends_on: [redis]
+    ports: ["8080:8080"]
